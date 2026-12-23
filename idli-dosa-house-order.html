@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order from Idli Dosa House</title>
+<meta name="claude:search" content="A home delivery menu for Idli Dosa House. Customers pick dosas and idlis, enter their address and send the order on WhatsApp.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1ee;--card:#fff;--fg:#17221c;--line:#d3dad5;--leaf:#1e6b45;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101613;--card:#19221d;--fg:#e8eee9;--line:#2e3b33;--leaf:#5cc48e;--on:#08140d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101613;--card:#19221d;--fg:#e8eee9;--line:#2e3b33;--leaf:#5cc48e;--on:#08140d}
+body{margin:0 auto;max-width:480px;padding:14px;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
+.i{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+input,select,textarea{box-sizing:border-box;width:100%;margin-bottom:8px}
+#go{display:block;text-align:center;background:var(--leaf);color:var(--on);font-weight:700;padding:14px;border-radius:10px;text-decoration:none}
+</style></head><body>
+<h1>Idli Dosa House</h1><p>Home delivery · powered by Firtaa</p><div id="m"></div><h2 id="t">Total ₹0</h2>
+<input id="n" placeholder="Your name" aria-label="Your name"><input id="p" type="tel" placeholder="Phone number" aria-label="Phone number"><textarea id="a" rows="3" placeholder="Delivery address" aria-label="Delivery address"></textarea>
+<select id="y" aria-label="Payment"><option>Razorpay</option><option>UPI</option><option>Cash on delivery</option></select>
+<div id="u" style="text-align:center"><p><b id="ut"></b></p><div id="q" style="background:#fff;padding:16px;width:220px;margin:auto"></div><p><a id="ul" style="color:var(--leaf)">Open UPI app</a></p><p style="overflow-wrap:anywhere">UPI ID: BHARATPE.8M0Q0M9O9C49436@fbpe</p><p>On this phone? Screenshot the QR and scan it from your UPI app’s gallery. After paying, send your order below and attach the payment screenshot.</p></div>
+<div id="r" style="text-align:center"><p><a id="rl" href="https://razorpay.me/@aishwarya1142" target="_blank" rel="noopener" style="color:var(--leaf);font-weight:700">Pay with Razorpay</a></p><p id="rt"></p></div>
+<a id="go" target="_blank" rel="noopener">Send order on WhatsApp</a><p id="e" role="status">After WhatsApp opens, tap send. We’ll reply to confirm your total and payment.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const M=[['Sada dosa',80],['Masala dosa',100],['Ghee podi masala dosa',120],['Kempu masala dosa',120],['Idli',50],['Ghee podi idli',60]],Q=M.map(()=>0),$=i=>document.getElementById(i);
+const total=()=>M.reduce((s,m,i)=>s+m[1]*Q[i],0),gst=()=>Math.round(total()*1.05);
+function draw(){$('m').innerHTML=M.map((m,i)=>`<div class="i"><span>${m[0]}<br>₹${m[1]}</span><span><button data-i="${i}" data-d="-1" aria-label="One less ${m[0]}">−</button> ${Q[i]} <button data-i="${i}" data-d="1" aria-label="One more ${m[0]}">+</button></span></div>`).join('');$('t').textContent='Total ₹'+gst()+' (incl. 5% GST)';upi()}
+function upi(){$('r').hidden=!(total()>0&&$('y').value==='Razorpay');$('rl').href='https://razorpay.me/@aishwarya1142/'+gst();$('rt').textContent='Check that the Razorpay page shows ₹'+gst()+' before paying. Then come back and send your order.';const on=total()>0&&$('y').value==='UPI';$('u').hidden=!on;if(!on)return;const l='upi://pay?pa=BHARATPE.8M0Q0M9O9C49436@fbpe&pn=BharatPe%20Merchant&cu=INR&am='+gst()+'.00';$('ut').textContent='Pay ₹'+gst()+' by UPI';$('ul').href=l;$('q').innerHTML='';if(window.QRCode)new QRCode($('q'),{text:l,width:220,height:220})}
+$('y').onchange=upi;
+$('m').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;Q[i]=Math.max(0,Q[i]+ +b.dataset.d);draw()};
+$('go').onclick=e=>{const n=$('n').value.trim(),p=$('p').value.trim(),a=$('a').value.trim();
+if(!total()||!n||!p||!a){e.preventDefault();$('e').textContent='Add at least one dish and fill in your name, phone and address.';return}
+const t=['New delivery order',...M.map((m,i)=>Q[i]?Q[i]+' x '+m[0]:'').filter(Boolean),'Total: ₹'+gst(),'Name: '+n,'Phone: '+p,'Address: '+a,'Payment: '+$('y').value].join('\n');
+$('go').href='https://wa.me/917975855370?text='+encodeURIComponent(t)};
+draw();
+</script></body></html>
